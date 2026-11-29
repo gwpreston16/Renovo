@@ -15,7 +15,7 @@
 # opcache is not in the list: PHP 8.5 builds it into the binary, and
 # docker-php-ext-install opcache fails there ("cp: can't stat 'modules/*'").
 # ---------------------------------------------------------------------------
-FROM php:8.5-fpm-alpine AS base
+FROM php:8.6-fpm-alpine AS base
 
 # Upgraded first: the base image is rebuilt less often than Alpine ships fixes,
 # and CI fails the build on a fixable high or critical vulnerability (Phase 43).
