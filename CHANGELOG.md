@@ -8,6 +8,16 @@ Before upgrading, **back up your database**, then run `vendor/bin/phinx migrate`
 
 ## [Unreleased]
 
+### Security
+
+- **Composer packages with published advisories are updated**, so the image
+  carries the patched releases and the dependency audit passes: `slim/slim`
+  4.16.3 (denial of service by an XML request body), `slim/psr7` 1.9.0,
+  `twig/twig` 3.32.1, `symfony/mailer` 6.4.53, `symfony/mime` and
+  `symfony/serializer` 7.4.27, `cakephp/database` 5.4.6, and the passkey
+  libraries `web-auth/webauthn-lib` 5.3.20, `spomky-labs/pki-framework` 1.7.0
+  and `spomky-labs/cbor-php` 3.5.0. Nothing to change when upgrading.
+
 ## [1.47.5] - 2026-11-20
 
 ### Fixed

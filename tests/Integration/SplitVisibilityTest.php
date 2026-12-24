@@ -296,11 +296,12 @@ final class SplitVisibilityTest extends DatabaseTestCase
         // Bob can see it...
         self::assertNotNull($this->subscriptions->find($this->isolated($this->bob), $overdue));
 
-        // ...and the write-scoped lookup hands him nothing to advance.
-        self::assertSame([], $this->subscriptions->findOverdue($this->isolated($this->bob), new \DateTimeImmutable()));
+        // ...and the write-scoped lookup hands him nothing to advance. Asked at
+        // the frozen date, so the fixture's own plan is never overdue as well.
+        self::assertSame([], $this->subscriptions->findOverdue($this->isolated($this->bob), $this->clock->now()));
 
         // Alice, who owns it, does get it.
-        $hers = $this->subscriptions->findOverdue($this->isolated($this->alice), new \DateTimeImmutable());
+        $hers = $this->subscriptions->findOverdue($this->isolated($this->alice), $this->clock->now());
         self::assertSame(['Overdue shared plan'], array_map(static fn ($s): string => $s->name, $hers));
     }
 
