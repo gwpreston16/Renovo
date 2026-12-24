@@ -8,6 +8,8 @@ Before upgrading, **back up your database**, then run `vendor/bin/phinx migrate`
 
 ## [Unreleased]
 
+## [1.47.6] - 2026-12-24
+
 ### Security
 
 - **Composer packages with published advisories are updated**, so the image
@@ -17,6 +19,14 @@ Before upgrading, **back up your database**, then run `vendor/bin/phinx migrate`
   `symfony/serializer` 7.4.27, `cakephp/database` 5.4.6, and the passkey
   libraries `web-auth/webauthn-lib` 5.3.20, `spomky-labs/pki-framework` 1.7.0
   and `spomky-labs/cbor-php` 3.5.0. Nothing to change when upgrading.
+  *Phase 98.1.*
+
+### Changed
+
+- **Other dependencies are up to date.** Among them Monolog 3.14.0, PHP-DI
+  7.1.2, Chart.js 4.6.3, Lucide 1.93.0 and the two bundled fonts. Lucide
+  redrew a few of the icons Renovo uses, such as the link and send icons;
+  nothing else on a screen changes, nor does the API. *Phase 98.1.*
 
 ## [1.47.5] - 2026-11-20
 
@@ -1945,7 +1955,8 @@ recurring bills. Requires PHP 8.4+ and PostgreSQL or MySQL/MariaDB.
   explicit rollbacks, and sample data with a second household member and a
   year of history. The default port is 9090.
 
-[Unreleased]: https://github.com/gwpreston16/Renovo/compare/v1.47.5...HEAD
+[Unreleased]: https://github.com/gwpreston16/Renovo/compare/v1.47.6...HEAD
+[1.47.6]: https://github.com/gwpreston16/Renovo/compare/v1.47.5...v1.47.6
 [1.47.5]: https://github.com/gwpreston16/Renovo/compare/v1.47.4...v1.47.5
 [1.47.4]: https://github.com/gwpreston16/Renovo/compare/v1.47.3...v1.47.4
 [1.47.3]: https://github.com/gwpreston16/Renovo/compare/v1.47.2...v1.47.3

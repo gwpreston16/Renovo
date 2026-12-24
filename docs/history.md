@@ -1049,6 +1049,12 @@ patch (see [`CHANGELOG.md`](../CHANGELOG.md)):
   1.10.1), the budget subject migration's comment says what a failed MySQL
   run leaves, and a stale docblock is corrected. No migrations. See
   [The dashboard](features/tracking.md#the-dashboard).
+- **Phase 98.1 — Composer security updates — hotfix (1.47.6).** Ten Composer
+  packages with published advisories, among them Slim, Twig and the Symfony
+  mailer, move to their patched releases, with Dependabot's other Composer and
+  npm updates. Lucide redrew a few of the icons in use; the screens, the API
+  and the data are otherwise unchanged. Three tests that expired on 1 December
+  no longer depend on the day they run. No migrations.
 
 Each phase's brief, with its scope, decisions and status, is in
 [`phases/`](phases/) as `PHASE-<n>.md`, and the [roadmap](../ROADMAP.md) says
