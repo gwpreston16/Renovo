@@ -773,7 +773,14 @@ final class ApiChargesTest extends ApiTestCase
      */
     private function overdueRow(string $name, string $cycle, string $date): int
     {
-        $id = $this->createSubscription(['name' => $name, 'price_minor' => 700, 'billing_cycle' => $cycle]);
+        // Created with a date still to come, whatever day the suite runs: a past
+        // one is caught up on create, which records charges of its own.
+        $id = $this->createSubscription([
+            'name' => $name,
+            'price_minor' => 700,
+            'billing_cycle' => $cycle,
+            'next_payment_date' => (new DateTimeImmutable('+30 days'))->format('Y-m-d'),
+        ]);
         $this->db->execute(
             // Two names for the one date: MySQL refuses a repeated placeholder.
             'UPDATE subscriptions SET next_payment_date = :next, start_date = :start WHERE id = :id',
